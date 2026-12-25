@@ -1,0 +1,20 @@
+name: DNS check
+on: workflow_dispatch
+permissions:
+  pages: read
+jobs:
+  dig:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo apt-get -qq install -y dnsutils >/dev/null 2>&1 || true
+          for r in 8.8.8.8 1.1.1.1 9.9.9.9; do
+            echo "== resolver $r"
+            for t in NS A AAAA; do echo "-- $t"; dig +short @$r birkasshiur.com $t; done
+            echo "-- www"; dig +short @$r www.birkasshiur.com
+          done
+          echo "== .com registry delegation"; dig +norec @a.gtld-servers.net birkasshiur.com NS | grep -A4 AUTHORITY
+          echo "== GoDaddy NS answer"; dig +short @ns63.domaincontrol.com birkasshiur.com A
+          echo "== WordPress NS answer"; dig +short @ns1.wordpress.com birkasshiur.com A
+          echo "== http"; curl -sI http://birkasshiur.com | head -5
+          echo "== pages health"; curl -s -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/${{ github.repository }}/pages/health | head -60
