@@ -2,6 +2,8 @@
 
 The public website at **https://birkasshiur.com** (GitHub Pages, custom domain in `CNAME`).
 
+- Front page (`index.html`) = the new app-style design (copy of shiur-site `v2/`, Izzy's choice Dec 24, 2026).
+  `/v2/` is the same page; `/classic/` is the old site.
 - The pages here are copies of the site pages in `rssfeedcategories/shiur-site`.
 - Episode data is NOT copied: the pages load it live from
   `https://rssfeedcategories.github.io/shiur-site/` (`data/` for the main page, `app/` for `/v2/`),

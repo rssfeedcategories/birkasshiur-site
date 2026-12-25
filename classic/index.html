@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Birkas Avrohom — Daily Shiurim</title>
+<meta name="description" content="Daily shiurim from Rabbi Gips. Browse by sefer, pick up where you left off.">
+<meta name="theme-color" content="#04123D">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#04123D; --shelf:#0C2154; --raised:#132D66; --edge:#1E3D78;
+  --parchment:#F1F5FB; --muted:#93AAD0; --brass:#FDC25C; --gold:#FDC25C; --sage:#8FB6E8;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+  --serif:'Frank Ruhl Libre',Georgia,serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --bar:76px;
+}
+html[data-theme="light"]{
+  --ink:#F6F2E7; --shelf:#FFFFFF; --raised:#FBF8F1; --edge:#E2DACA;
+  --parchment:#08194A; --muted:#5C6B8A; --brass:#1B4FA6; --gold:#E8A62C; --sage:#2F5C93;
+  --shadow:0 1px 3px rgba(8,25,74,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ink); color:var(--parchment);
+  font-family:var(--sans); font-size:16px; line-height:1.5;
+  padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom));
+  overflow-wrap:break-word;
+}
+.he{font-family:var(--serif); direction:rtl; unicode-bidi:isolate; text-align:right}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+/* ---------- header ---------- */
+.top{padding:22px 0 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.brand h1{
+  margin:0;font-family:var(--sans);font-size:15px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;
+}
+.brand p{margin:5px 0 0;font-size:13px;color:var(--muted)}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--edge);
+  display:grid;place-items:center;flex:none;color:var(--muted);
+}
+.icon-btn:hover{color:var(--brass);border-color:var(--brass)}
+
+/* ---------- search ---------- */
+.search{position:sticky;top:0;z-index:40;background:var(--ink);padding:8px 0 14px}
+.search-in{
+  display:flex;align-items:center;gap:10px;background:var(--shelf);
+  border:1px solid var(--edge);border-radius:10px;padding:0 14px;height:46px;
+}
+.search-in svg{flex:none;color:var(--muted)}
+.search-in input{
+  flex:1;background:none;border:none;outline:none;color:var(--parchment);
+  font:inherit;font-size:16px;min-width:0;
+}
+.search-in input::placeholder{color:var(--muted)}
+.clear-btn{color:var(--muted);font-size:20px;line-height:1;padding:4px}
+
+/* ---------- section headings ---------- */
+.sec{margin:26px 0 0}
+.sec-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--edge);
+}
+.sec-head h2{
+  margin:0;font-size:11px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);
+}
+.sec-head span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* ---------- resume rail ---------- */
+.rail{display:flex;gap:12px;overflow-x:auto;padding:2px 18px 6px;margin:0 -18px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.resume{
+  flex:none;width:230px;background:var(--shelf);border:1px solid var(--edge);
+  border-radius:10px;padding:13px 14px;text-align:left;display:block;
+}
+.resume:hover{border-color:var(--brass)}
+.resume .r-ser{font-size:17px;line-height:1.3;margin:0 0 6px;font-weight:500}
+.resume .r-num{font-family:var(--mono);font-size:11px;color:var(--brass);letter-spacing:.06em}
+.bar-track{height:3px;background:var(--edge);border-radius:2px;margin:11px 0 7px;overflow:hidden}
+.bar-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .3s ease}
+.r-meta{font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+
+/* ---------- episode rows ---------- */
+.ep{
+  display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+  padding:12px 4px;border-bottom:1px solid var(--edge);
+}
+.ep:hover{background:var(--raised)}
+.ep-play{
+  width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--edge);
+  display:grid;place-items:center;color:var(--muted);
+}
+.ep:hover .ep-play,.ep.is-current .ep-play{color:var(--brass);border-color:var(--brass)}
+.ep-body{flex:1;min-width:0}
+.ep-title{font-size:16px;line-height:1.35;margin:0}
+.ep.is-done .ep-title{color:var(--muted)}
+.ep-sub{
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  margin-top:4px;display:flex;gap:9px;flex-wrap:wrap;
+}
+.ep-sub .n{color:var(--brass)}
+.ep-prog{height:2px;background:var(--edge);border-radius:2px;margin-top:7px;overflow:hidden}
+.ep-prog i{display:block;height:100%;background:var(--gold)}
+.tick{color:var(--sage);flex:none}
+
+/* ---------- the shelf (signature) ---------- */
+.shelf-grid{display:grid;gap:10px}
+.spine{
+  position:relative;display:block;width:100%;text-align:left;
+  background:var(--shelf);border:1px solid var(--edge);border-radius:8px;
+  padding:16px 16px 15px 24px;overflow:hidden;
+  transition:transform .12s ease,border-color .12s ease;
+}
+.spine::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:var(--band,6px);
+  background:linear-gradient(180deg,var(--gold),color-mix(in srgb,var(--gold) 68%,#7A4C05));
+}
+.spine:hover{border-color:var(--brass);transform:translateX(2px)}
+.spine:active{transform:translateX(0)}
+.spine-name{font-size:23px;line-height:1.25;margin:0;font-weight:500}
+.spine-meta{
+  margin-top:9px;font-family:var(--mono);font-size:11px;color:var(--muted);
+  display:flex;gap:14px;flex-wrap:wrap;
+}
+.spine-meta b{color:var(--brass);font-weight:500}
+
+/* ---------- category / series view ---------- */
+.back{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;padding:6px 0;margin:14px 0 2px}
+.back:hover{color:var(--brass)}
+.view-title{font-size:32px;line-height:1.2;margin:6px 0 4px;font-weight:500}
+.view-sub{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 8px}
+.series{border:1px solid var(--edge);border-radius:8px;margin-bottom:10px;overflow:hidden;background:var(--shelf)}
+.series-head{display:flex;align-items:center;gap:12px;width:100%;padding:14px 15px;text-align:left}
+.series-head:hover{background:var(--raised)}
+.series-head h3{margin:0;font-size:19px;font-weight:500;line-height:1.3;flex:1;min-width:0}
+.series-head .cnt{font-family:var(--mono);font-size:11px;color:var(--brass);flex:none}
+.chev{color:var(--muted);flex:none;transition:transform .2s ease}
+.series.open .chev{transform:rotate(90deg)}
+.series-body{display:none;padding:0 15px 4px}
+.series.open .series-body{display:block}
+.series-body .ep:last-child{border-bottom:none}
+
+/* ---------- states ---------- */
+.msg{text-align:center;padding:52px 20px;color:var(--muted)}
+.msg h3{color:var(--parchment);font-family:var(--sans);font-size:17px;font-weight:600;margin:0 0 8px}
+.msg p{margin:0 0 6px;font-size:14px;line-height:1.6}
+.msg code{font-family:var(--mono);font-size:12px;background:var(--shelf);padding:2px 6px;border-radius:4px;border:1px solid var(--edge)}
+.skel{height:62px;background:var(--shelf);border-radius:8px;margin-bottom:10px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:.85}}
+
+/* ---------- player ---------- */
+.player{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--shelf);
+  border-top:1px solid var(--edge);transform:translateY(105%);
+  transition:transform .25s cubic-bezier(.3,.7,.3,1);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.player.up{transform:translateY(0)}
+.seek{
+  -webkit-appearance:none;appearance:none;display:block;width:100%;height:18px;
+  margin:-9px 0 -6px;cursor:pointer;
+  /* the played part is gold, the rest dim - --p is set as playback moves */
+  background:linear-gradient(to right,
+    var(--gold) 0 calc(var(--p,0) * 1%),
+    var(--edge) calc(var(--p,0) * 1%) 100%) center/100% 3px no-repeat;
+}
+.seek::-webkit-slider-runnable-track{height:3px;background:transparent}
+.seek::-moz-range-track{height:3px;background:transparent}
+.seek::-moz-range-progress{height:3px;background:var(--gold)}
+.seek::-webkit-slider-thumb{
+  -webkit-appearance:none;width:13px;height:13px;border-radius:50%;
+  background:var(--gold);margin-top:-5px;
+}
+.seek::-moz-range-thumb{width:13px;height:13px;border:none;border-radius:50%;background:var(--gold)}
+.p-row{display:flex;align-items:center;gap:10px;padding:14px 16px 16px;max-width:760px;margin:0 auto}
+.p-info{flex:1;min-width:0}
+.p-title{font-size:16px;line-height:1.35;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-time{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:4px}
+.p-ctrl{display:flex;align-items:center;gap:4px;flex:none}
+.p-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+.p-btn:hover{color:var(--brass)}
+.p-btn:disabled{opacity:.3;cursor:default}
+.p-main{width:54px;height:54px;background:var(--gold);color:#08194A}
+.p-main:hover{color:var(--ink);filter:brightness(1.08)}
+.rate{
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  border:1px solid var(--edge);border-radius:6px;padding:6px 8px;min-width:44px;
+}
+.rate:hover{color:var(--brass);border-color:var(--brass)}
+.hide-sm{display:flex}
+@media (max-width:560px){
+  .hide-sm{display:none}
+  .view-title{font-size:26px}
+  .spine-name{font-size:20px}
+  .p-row{gap:8px;padding:9px 14px 11px}
+}
+@media (min-width:620px){.shelf-grid{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- episode sheet ---------- */
+.scrim{position:fixed;inset:0;z-index:59;background:rgba(2,9,30,.55);
+  animation:fade .2s ease-out;backdrop-filter:blur(2px)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--shelf);
+  max-height:74vh;overflow-y:auto;border-radius:18px 18px 0 0;
+  border-top:1px solid var(--edge);box-shadow:0 -8px 30px rgba(2,9,30,.45);
+  padding-bottom:calc(env(safe-area-inset-bottom) + 20px);animation:rise .24s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{transform:translateY(100%)}to{transform:none}}
+.grab{width:38px;height:4px;border-radius:2px;background:var(--edge);margin:9px auto 0}
+.sheet-top{position:sticky;top:0;z-index:2;background:var(--shelf);border-bottom:1px solid var(--edge);
+  display:flex;align-items:center;gap:12px;padding:8px 18px 12px}
+.sheet-top b{font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.sheet-in{max-width:760px;margin:0 auto;padding:18px 18px 4px}
+.sheet-cat{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin:0 0 10px}
+.sheet-title{font-family:var(--serif);font-size:1.2rem;line-height:1.5;margin:0 0 10px}
+.sheet-meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.sheet-meta .n{font-family:var(--mono);color:var(--brass)}
+.big-play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  background:var(--gold);color:#08194A;border-radius:10px;padding:15px;font-weight:600;font-size:1rem}
+.jump{display:flex;align-items:center;justify-content:center;gap:20px;margin:18px 0 6px}
+.jump button{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:.7rem}
+.sheet-bar{position:relative;height:6px;margin:22px 0 8px;overflow:visible;
+  touch-action:none;cursor:pointer;background:color-mix(in srgb,var(--edge) 85%,transparent)}
+.sheet-bar::before{content:"";position:absolute;left:0;right:0;top:-16px;bottom:-16px}
+.sheet-bar .bar-fill{position:relative;overflow:visible;background:var(--gold);min-width:2px}
+.sheet-bar .bar-fill::after{content:"";position:absolute;right:-7px;top:50%;
+  width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--gold);
+  box-shadow:0 1px 4px rgba(2,9,30,.5)}
+.sheet-bar.dragging .bar-fill{transition:none}
+.sheet-time{display:flex;justify-content:space-between;color:var(--muted);
+  font-family:var(--mono);font-size:.75rem;margin-bottom:18px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.act{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 6px;text-decoration:none;
+  background:var(--raised);border:1px solid var(--edge);border-radius:10px;color:var(--muted);font-size:.78rem}
+.act.on{color:var(--brass);border-color:var(--brass)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bar) + 22px);z-index:80;
+  background:var(--raised);border:1px solid var(--edge);color:var(--parchment);
+  padding:11px 18px;border-radius:8px;font-size:.85rem;box-shadow:var(--shadow)}
+.p-info{cursor:pointer}
+.fav-mark{color:var(--gold);flex:none}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Birkas Avrohom</h1>
+      <p>Daily shiurim · Rabbi Gips</p>
+    </div>
+    <button class="icon-btn" id="theme" aria-label="Switch between dark and light">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+
+  <div class="search">
+    <div class="search-in">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search all shiurim" autocomplete="off" aria-label="Search all shiurim">
+      <button class="clear-btn" id="clear" hidden aria-label="Clear search">×</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  </main>
+</div>
+
+<div class="player" id="player" role="region" aria-label="Now playing">
+  <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+  <div class="p-row">
+    <div class="p-info" id="pInfo">
+      <p class="p-title he" id="pTitle">—</p>
+      <div class="p-time"><span id="pCur">0:00</span> / <span id="pDur">0:00</span></div>
+    </div>
+    <div class="p-ctrl">
+      <button class="p-btn" id="prevEp" aria-label="Previous shiur">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h2.4v14H7z"/><path d="M19 5v14L9.5 12z"/></svg>
+      </button>
+      <button class="p-btn hide-sm" id="back15" aria-label="Back 15 seconds">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4L5 9l6 5"/><path d="M5 9h8a6 6 0 1 1 0 12H8"/></svg>
+      </button>
+      <button class="p-btn p-main" id="toggle" aria-label="Play">
+        <svg id="icoPlay" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>
+        <svg id="icoPause" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" hidden="hidden"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      </button>
+      <button class="p-btn hide-sm" id="fwd30" aria-label="Forward 30 seconds">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4l6 5-6 5"/><path d="M19 9h-8a6 6 0 1 0 0 12h5"/></svg>
+      </button>
+      <button class="p-btn" id="nextEp" aria-label="Next shiur">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14.6 5H17v14h-2.4z"/><path d="M5 5v14l9.5-7z"/></svg>
+      </button>
+      <button class="rate" id="rate" aria-label="Playback speed">1×</button>
+    </div>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+"use strict";
+
+/* Storage that degrades to memory if localStorage is unavailable */
+const store = (() => {
+  const mem = {};
+  let ok = false;
+  try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); ok = true; } catch (e) {}
+  return {
+    get(k, d) {
+      try { const v = ok ? localStorage.getItem(k) : mem[k]; return v == null ? d : JSON.parse(v); }
+      catch (e) { return d; }
+    },
+    set(k, v) {
+      const s = JSON.stringify(v);
+      try { if (ok) localStorage.setItem(k, s); else mem[k] = s; } catch (e) { mem[k] = s; }
+    }
+  };
+})();
+
+const S = {
+  index: null,
+  search: null,
+  cats: {},         // slug -> loaded category file
+  view: { name: "home" },
+  pos: store.get("pos", {}),      // id -> {p: seconds, d: duration, t, ser, n, u, at}
+  fav: store.get("fav", {}),      // id -> {t, ser, n, u, d, s, at}
+  queue: [],                      // ids of the list the current shiur came from
+  lastHash: "",
+  current: null
+};
+
+let searchReady = null;
+const $ = s => document.querySelector(s);
+const audio = $("#audio");
+
+/* ---------- helpers ---------- */
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function hhmm(sec) {
+  if (!sec || !isFinite(sec)) return "0:00";
+  sec = Math.floor(sec);
+  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
+           : `${m}:${String(s).padStart(2, "0")}`;
+}
+
+function niceDate(d) {
+  if (!d) return "";
+  const [y, m, day] = d.split("-").map(Number);
+  const mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1];
+  return `${mo} ${day}, ${y}`;
+}
+
+const pct = ep => {
+  const r = S.pos[ep.id || ep.i];
+  if (!r || !r.d) return 0;
+  return Math.min(100, Math.round(r.p / r.d * 100));
+};
+const isDone = ep => pct(ep) >= 92;
+
+/* ---------- rendering pieces ---------- */
+function epRow(ep) {
+  const id = ep.id || ep.i;
+  const p = pct(ep), done = p >= 92, playing = S.current === id;
+  const bits = [];
+  if (ep.n != null) bits.push(`<span class="n">#${ep.n}</span>`);
+  if (ep.d) bits.push(`<span>${esc(niceDate(ep.d))}</span>`);
+  if (ep.s) bits.push(`<span>${hhmm(ep.s)}</span>`);
+  return `<button class="ep${done ? " is-done" : ""}${playing ? " is-current" : ""}" data-open="${esc(id)}">
+    <span class="ep-play" data-play="${esc(id)}">${playing && !audio.paused
+      ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
+      : '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>'}</span>
+    <span class="ep-body">
+      <span class="ep-title he">${esc(ep.t)}</span>
+      <span class="ep-sub">${bits.join("")}</span>
+      ${p > 0 && !done ? `<span class="ep-prog"><i style="width:${p}%"></i></span>` : ""}
+    </span>
+    ${S.fav[id] ? '<svg class="fav-mark" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-7.5-9.8A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 3.2C19.5 16.3 12 21 12 21z"/></svg>' : ""}
+    ${done ? '<svg class="tick" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg>' : ""}
+  </button>`;
+}
+
+/* The shelf: brass band thickness encodes how many shiurim are in the category */
+function spine(cat, max) {
+  const band = 4 + Math.round(Math.sqrt(cat.count / Math.max(max, 1)) * 12);
+  return `<button class="spine" data-cat="${esc(cat.slug)}" style="--band:${band}px">
+    <span class="spine-name he">${esc(cat.name)}</span>
+    <span class="spine-meta">
+      <span><b>${cat.count}</b> shiurim</span>
+      ${cat.seriesCount > 1 ? `<span>${cat.seriesCount} parts</span>` : ""}
+      ${cat.latest ? `<span>Last ${esc(niceDate(cat.latest))}</span>` : ""}
+    </span>
+  </button>`;
+}
+
+/* ---------- views ---------- */
+function renderHome() {
+  const ix = S.index;
+  let html = "";
+
+  // Pick up where you left off
+  const resume = Object.entries(S.pos)
+    .filter(([, r]) => r.p > 25 && r.d && r.p / r.d < 0.92)
+    .sort((a, b) => (b[1].at || 0) - (a[1].at || 0))
+    .slice(0, 8);
+
+  if (resume.length) {
+    html += `<section class="sec"><div class="sec-head"><h2>Pick up where you left off</h2></div>
+      <div class="rail">` + resume.map(([id, r]) => {
+        const p = Math.round(r.p / r.d * 100);
+        return `<button class="resume" data-play="${esc(id)}">
+          <span class="r-ser he" style="display:block">${esc(r.ser || r.t || "")}</span>
+          ${r.n != null ? `<span class="r-num">SHIUR #${r.n}</span>` : ""}
+          <span class="bar-track" style="display:block"><span class="bar-fill" style="width:${p}%;display:block"></span></span>
+          <span class="r-meta"><span>${p}% done</span><span>${hhmm(r.d - r.p)} left</span></span>
+        </button>`;
+      }).join("") + `</div></section>`;
+  }
+
+  // Saved
+  const saved = Object.entries(S.fav).sort((a, b) => (b[1].at || 0) - (a[1].at || 0));
+  if (saved.length) {
+    html += `<section class="sec"><div class="sec-head"><h2>Saved</h2>
+      <span>${saved.length}</span></div>` +
+      saved.slice(0, 12).map(([id, r]) => epRow({ id, t: r.t, d: r.d, s: r.s, ser: r.ser, n: r.n, u: r.u })).join("") +
+      `</section>`;
+  }
+
+  // Newest
+  html += `<section class="sec"><div class="sec-head"><h2>Newest</h2>
+    <span>${ix.episodeCount.toLocaleString()} total</span></div>
+    ${ix.recent.slice(0, 4).map(epRow).join("")}</section>`;
+
+  // The shelf
+  const max = Math.max(...ix.categories.map(c => c.count));
+  html += `<section class="sec"><div class="sec-head"><h2>The shelf</h2>
+    <span>${ix.categories.length} sefarim</span></div>
+    <div class="shelf-grid">${ix.categories.map(c => spine(c, max)).join("")}</div></section>`;
+
+  $("#main").innerHTML = html;
+}
+
+async function renderCat(slug) {
+  $("#main").innerHTML = '<div class="skel"></div><div class="skel"></div>';
+  let cat = S.cats[slug];
+  if (!cat) {
+    try {
+      const r = await fetch(`https://rssfeedcategories.github.io/shiur-site/data/cat/${slug}.json`);
+      if (!r.ok) throw new Error(r.status);
+      cat = S.cats[slug] = await r.json();
+    } catch (e) {
+      $("#main").innerHTML = `<div class="msg"><h3>That sefer didn't load</h3>
+        <p>The file <code>data/cat/${esc(slug)}.json</code> is missing. Run the build to regenerate it.</p></div>`;
+      return;
+    }
+  }
+
+  const total = cat.series.reduce((n, s) => n + s.count, 0);
+  // Open the series you're furthest into, else the most recent
+  let openIdx = 0;
+  let best = -1;
+  cat.series.forEach((s, i) => {
+    const started = s.episodes.filter(e => S.pos[e.id]).length;
+    if (started > best) { best = started; openIdx = i; }
+  });
+
+  $("#main").innerHTML = `
+    <button class="back" data-home>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      All sefarim
+    </button>
+    <h2 class="view-title he">${esc(cat.name)}</h2>
+    <p class="view-sub">${total} shiurim · ${cat.series.length} ${cat.series.length === 1 ? "series" : "series"}</p>
+    ${cat.series.map((s, i) => {
+      // only a resume marker once you've actually started the series
+      const started = s.episodes.some(e => isDone(e) || S.pos[e.id]);
+      const nextUp = started ? s.episodes.find(e => !isDone(e)) : null;
+      return `<div class="series${i === openIdx ? " open" : ""}">
+        <button class="series-head" data-series="${i}">
+          <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+          <h3 class="he">${esc(s.name)}</h3>
+          <span class="cnt">${s.ordered && nextUp && nextUp.n != null ? `UP TO #${nextUp.n}` : s.count}</span>
+        </button>
+        <div class="series-body">${s.episodes.map(epRow).join("")}</div>
+      </div>`;
+    }).join("")}`;
+}
+
+function renderSearch(term) {
+  const t = term.trim();
+  if (!t) { route(); return; }
+  if (!S.search) { $("#main").innerHTML = '<div class="msg"><p>Loading the search index…</p></div>'; return; }
+
+  const words = t.split(/\s+/).filter(Boolean);
+  const hits = S.search.filter(e => {
+    const hay = e.t + " " + (e.ser || "") + " " + (e.n != null ? "#" + e.n : "");
+    return words.every(w => hay.includes(w));
+  }).slice(0, 120);
+
+  $("#main").innerHTML = `<section class="sec">
+    <div class="sec-head"><h2>Search</h2><span>${hits.length}${hits.length === 120 ? "+" : ""} found</span></div>
+    ${hits.length
+      ? hits.map(epRow).join("")
+      : `<div class="msg"><h3>Nothing matched “${esc(t)}”</h3>
+         <p>Try a sefer name in Hebrew, or a shiur number like <code>#152</code>.</p></div>`}
+  </section>`;
+}
+
+/* ---------- routing ---------- */
+function route() {
+  const h = location.hash.replace(/^#/, "");
+  if (h.startsWith("ep/")) { openSheet(h.slice(3)); return; }   // sheet sits over the list
+  closeSheet();
+  S.lastHash = h;
+  if (h.startsWith("cat/")) { S.view = { name: "cat", slug: h.slice(4) }; renderCat(S.view.slug); }
+  else { S.view = { name: "home" }; renderHome(); }
+  window.scrollTo(0, 0);
+}
+
+/* ---------- favourites ---------- */
+/* Next / Previous follow whatever list you were looking at: the open series in a
+   sefer, your Saved rail, Newest, or search results. */
+function captureQueue(el) {
+  if (!el) return;
+  const scope = el.closest(".series-body") || el.closest(".sec") || $("#main");
+  if (!scope) return;
+  const ids = [...scope.querySelectorAll("[data-open]")].map(n => n.dataset.open);
+  if (ids.length) S.queue = ids;
+}
+
+function step(delta) {
+  const q = S.queue || [];
+  const i = q.indexOf(S.current);
+  if (i < 0) { toast("Nothing queued up"); return; }
+  const j = i + delta;
+  if (j < 0) { toast("Start of the list"); return; }
+  if (j >= q.length) { toast("End of the list"); return; }
+  play(q[j]);
+  if (document.querySelector(".sheet")) {
+    history.replaceState(null, "", "#ep/" + q[j]);
+    openSheet(q[j]);
+  }
+}
+
+function toggleFav(id) {
+  if (S.fav[id]) delete S.fav[id];
+  else {
+    const e = findEp(id);
+    if (!e) return;
+    S.fav[id] = { t: e.t, ser: e.ser, n: e.n, u: e.u, d: e.d, s: e.s, at: Date.now() };
+  }
+  store.set("fav", S.fav);
+}
+
+function toast(msg) {
+  const old = document.querySelector(".toast");
+  if (old) old.remove();
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2200);
+}
+
+function shareLink(id, title) {
+  const url = location.origin + location.pathname + "#ep/" + id;
+  if (navigator.share) {
+    navigator.share({ title: title || "Shiur", url }).catch(() => {});
+    return;
+  }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url)
+      .then(() => toast("Link copied"))
+      .catch(() => prompt("Copy this link", url));
+  } else {
+    prompt("Copy this link", url);
+  }
+}
+
+/* ---------- episode sheet ---------- */
+const ICON = {
+  play: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',
+  pause: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
+  down: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>',
+  share: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M8 8l4-4 4 4"/><path d="M5 14v5h14v-5"/></svg>',
+  heart: f => `<svg width="19" height="19" viewBox="0 0 24 24" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5S4.5 15.8 4.5 10.7A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.5 3.2c0 5.1-7.5 9.8-7.5 9.8z"/></svg>`
+};
+
+async function openSheet(id) {
+  if (!S.search) { try { await searchReady; } catch (e) {} }
+  const ep = findEp(id);
+  const host = document.querySelector(".sheet") || document.createElement("div");
+  host.className = "sheet";
+  host.id = "sheet";
+
+  if (!ep) {
+    host.innerHTML = `<div class="grab"></div><div class="sheet-top"><button class="icon-btn" data-close>&#8595;</button><b>Episode</b></div>
+      <div class="sheet-in"><div class="msg"><h3>Shiur not found</h3>
+      <p>It may have been renamed or removed since this link was made.</p></div></div>`;
+  } else {
+    const bits = [];
+    if (ep.n != null) bits.push(`<span class="n">SHIUR #${ep.n}</span>`);
+    if (ep.d) bits.push(`<span>${esc(niceDate(ep.d))}</span>`);
+    if (ep.s) bits.push(`<span>${hhmm(ep.s)}</span>`);
+    host.innerHTML = `
+      <div class="grab"></div>
+      <div class="sheet-top"><button class="icon-btn" data-close aria-label="Minimise">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10l6 6 6-6"/></svg>
+      </button><b>Now playing</b></div>
+      <div class="sheet-in">
+        ${ep.ser ? `<p class="sheet-cat he">${esc(ep.ser)}</p>` : ""}
+        <h2 class="sheet-title he">${esc(ep.t)}</h2>
+        <div class="sheet-meta">${bits.join("")}</div>
+        <button class="big-play" data-play="${esc(id)}"><span id="sIco"></span><span id="sLbl">Play</span></button>
+        <div class="jump">
+          <button id="sPrev" aria-label="Previous shiur"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h2.4v14H7z"/><path d="M19 5v14L9.5 12z"/></svg>Prev</button>
+          <button id="sBack"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4L5 9l6 5"/><path d="M5 9h8a6 6 0 1 1 0 12H8"/></svg>15s</button>
+          <button id="sRate">1&times;</button>
+          <button id="sFwd"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4l6 5-6 5"/><path d="M19 9h-8a6 6 0 1 0 0 12h5"/></svg>30s</button>
+          <button id="sNext" aria-label="Next shiur"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14.6 5H17v14h-2.4z"/><path d="M5 5v14l9.5-7z"/></svg>Next</button>
+        </div>
+        <div class="bar-track sheet-bar"><span class="bar-fill" id="sFill" style="width:0%"></span></div>
+        <div class="sheet-time"><span id="sCur">0:00</span><span id="sDur">${hhmm(ep.s)}</span></div>
+        <div class="acts">
+          <a class="act" href="${esc(ep.u)}" download target="_blank" rel="noopener">${ICON.down}Download</a>
+          <button class="act" data-share="${esc(id)}">${ICON.share}Share</button>
+          <button class="act${S.fav[id] ? " on" : ""}" data-fav="${esc(id)}">${ICON.heart(!!S.fav[id])}${S.fav[id] ? "Saved" : "Save"}</button>
+        </div>
+      </div>`;
+  }
+  if (!document.querySelector(".scrim")) {
+    const sc = document.createElement("div");
+    sc.className = "scrim";
+    sc.setAttribute("data-close", "");
+    document.body.appendChild(sc);
+  }
+  if (!host.parentNode) document.body.appendChild(host);
+  host.scrollTop = 0;
+  wireSheetScrub(host);
+  paintSheet();
+}
+
+/* Drag-to-seek on the sheet's progress bar. */
+let sheetDrag = false;
+
+function sheetSeekRatio(ev, bar) {
+  const r = bar.getBoundingClientRect();
+  const x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+  return Math.max(0, Math.min(1, x / r.width));
+}
+
+function sheetSeekTo(ratio, id) {
+  if (S.current !== id) {                 // not the loaded shiur yet - start it here
+    play(id);
+    const jump = () => {
+      if (audio.duration) audio.currentTime = ratio * audio.duration;
+      audio.removeEventListener("loadedmetadata", jump);
+    };
+    audio.addEventListener("loadedmetadata", jump);
+    return;
+  }
+  if (audio.duration) audio.currentTime = ratio * audio.duration;
+}
+
+function wireSheetScrub(host) {
+  const bar = host.querySelector(".sheet-bar");
+  const btn = host.querySelector("[data-play]");
+  if (!bar || !btn) return;
+  const id = btn.dataset.play;
+  const fill = bar.querySelector(".bar-fill");
+
+  const preview = r => { if (fill) fill.style.width = (r * 100) + "%"; };
+
+  const move = ev => {
+    if (!sheetDrag) return;
+    ev.preventDefault();
+    preview(sheetSeekRatio(ev, bar));
+  };
+  const up = ev => {
+    if (!sheetDrag) return;
+    sheetDrag = false;
+    bar.classList.remove("dragging");
+    sheetSeekTo(sheetSeekRatio(ev, bar), id);
+    window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerup", up);
+    window.removeEventListener("pointercancel", up);
+  };
+
+  bar.addEventListener("pointerdown", ev => {
+    ev.preventDefault();
+    sheetDrag = true;
+    bar.classList.add("dragging");
+    preview(sheetSeekRatio(ev, bar));
+    window.addEventListener("pointermove", move, { passive: false });
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+  });
+}
+
+function closeSheet() {
+  document.querySelectorAll(".sheet, .scrim").forEach(el => el.remove());
+}
+
+function paintSheet() {
+  const el = document.querySelector(".sheet");
+  if (!el || sheetDrag) return;
+  const idEl = el.querySelector("[data-play]");
+  if (!idEl) return;
+  const id = idEl.dataset.play;
+  const live = S.current === id;
+  const ico = el.querySelector("#sIco"), lbl = el.querySelector("#sLbl");
+  if (ico) ico.innerHTML = live && !audio.paused ? ICON.pause : ICON.play;
+  if (lbl) lbl.textContent = live ? (audio.paused ? "Resume" : "Pause") : "Play";
+
+  const rate = el.querySelector("#sRate");
+  if (rate) rate.innerHTML = (store.get("rate", 1)) + "&times;";
+
+  const saved = S.pos[id];
+  const known = findEp(id);
+  // duration can come from the audio element, the saved position, or the feed -
+  // whichever we actually have, so the thumb never sticks at zero
+  const dur = (live && isFinite(audio.duration) && audio.duration)
+    || (saved && saved.d) || (known && known.s) || 0;
+  const cur = live ? audio.currentTime : (saved && saved.p) || 0;
+  const fill = el.querySelector("#sFill"), c = el.querySelector("#sCur"), d = el.querySelector("#sDur");
+  if (fill) fill.style.width = (dur ? Math.min(100, cur / dur * 100) : 0) + "%";
+  if (c) c.textContent = hhmm(cur);
+  if (d && dur) d.textContent = hhmm(dur);
+}
+
+/* ---------- player ---------- */
+function findEp(id) {
+  if (S.search) { const e = S.search.find(x => x.i === id); if (e) return e; }
+  for (const slug in S.cats)
+    for (const s of S.cats[slug].series) {
+      const e = s.episodes.find(x => x.id === id);
+      if (e) return e;
+    }
+  const r = S.index && S.index.recent.find(x => x.id === id);
+  if (r) return r;
+  const saved = S.pos[id];
+  if (saved) return { id, t: saved.t, u: saved.u, s: saved.d, ser: saved.ser, n: saved.n };
+  // Shared from the app: links carry the title and audio (?t=…&a=…), so a shiur
+  // missing from Libsyn's feed still opens and plays.
+  const q = new URLSearchParams(location.search);
+  if (q.get("a") && /^https:\/\/traffic\.libsyn\.com\//.test(q.get("a")))
+    return { id, t: q.get("t") || "שיעור", u: q.get("a") };
+  return null;
+}
+
+function play(id) {
+  const ep = findEp(id);
+  if (!ep || !ep.u) return;
+  const epid = ep.id || ep.i;
+
+  if (S.current === epid) {
+    audio.paused ? audio.play().catch(() => {}) : audio.pause();
+    return;
+  }
+
+  S.current = epid;
+  audio.src = ep.u;
+  $("#pTitle").textContent = ep.t;
+  $("#player").classList.add("up");
+  document.documentElement.style.setProperty("--bar", "76px");
+
+  const saved = S.pos[epid];
+  const resumeAt = saved && saved.d && saved.p / saved.d < 0.95 ? saved.p : 0;
+  audio.addEventListener("loadedmetadata", () => { mediaPosition(); }, false);
+  audio.addEventListener("loadedmetadata", () => {
+    if (resumeAt > 5) audio.currentTime = resumeAt;
+  }, { once: true });
+
+  audio.playbackRate = store.get("rate", 1);
+  audio.play().catch(() => {});
+
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: ep.t,
+      artist: ep.ser || "Rabbi Gips",
+      album: (S.index && S.index.podcast.title) || "Birkas Avrohom",
+      artwork: [
+        { src: "icon-192.png", sizes: "192x192", type: "image/png" },
+        { src: "icon-512.png", sizes: "512x512", type: "image/png" },
+        { src: "cover.jpg", sizes: "1400x1400", type: "image/jpeg" }
+      ]
+    });
+    mediaControls();
+  }
+  paint();
+}
+
+let lastSave = 0;
+function savePos() {
+  if (!S.current || !audio.duration || !isFinite(audio.duration)) return;
+  const ep = findEp(S.current) || {};
+  S.pos[S.current] = {
+    p: audio.currentTime, d: audio.duration, t: ep.t, u: ep.u,
+    ser: ep.ser, n: ep.n, at: Date.now()
+  };
+  // keep the 60 most recent so storage never grows unbounded
+  const keys = Object.keys(S.pos);
+  if (keys.length > 60) {
+    keys.sort((a, b) => (S.pos[b].at || 0) - (S.pos[a].at || 0))
+        .slice(60).forEach(k => delete S.pos[k]);
+  }
+  store.set("pos", S.pos);
+}
+
+/* Buttons in the notification shade / lock screen.  Without explicit handlers
+   the phone can pause us but cannot start us again. */
+let mediaWired = false;
+function mediaControls() {
+  if (!("mediaSession" in navigator) || mediaWired) return;
+  const ms = navigator.mediaSession;
+  const set = (name, fn) => { try { ms.setActionHandler(name, fn); } catch (e) {} };
+
+  set("play", () => { audio.play().then(paint).catch(() => {}); });
+  set("pause", () => { audio.pause(); paint(); });
+  set("stop", () => { audio.pause(); paint(); });
+  set("seekbackward", d => {
+    audio.currentTime = Math.max(0, audio.currentTime - ((d && d.seekOffset) || 15));
+  });
+  set("seekforward", d => {
+    audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + ((d && d.seekOffset) || 30));
+  });
+  set("previoustrack", () => step(-1));
+  set("nexttrack", () => step(1));
+  set("seekto", d => {
+    if (d && d.seekTime != null) audio.currentTime = d.seekTime;
+  });
+  mediaWired = true;
+}
+
+/* Keeps the scrubber on the lock screen in step with playback. */
+function mediaPosition() {
+  if (!("mediaSession" in navigator) || !navigator.mediaSession.setPositionState) return;
+  if (!audio.duration || !isFinite(audio.duration)) return;
+  try {
+    navigator.mediaSession.setPositionState({
+      duration: audio.duration,
+      playbackRate: audio.playbackRate || 1,
+      position: Math.min(audio.currentTime, audio.duration)
+    });
+  } catch (e) {}
+}
+
+function seekFill() {
+  const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+  seek.style.setProperty("--p", pct.toFixed(2));
+}
+
+function paint() {
+  paintSheet();
+  seekFill();
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.playbackState = S.current && !audio.paused ? "playing" : "paused";
+  }
+  mediaPosition();
+  const playing = S.current && !audio.paused;
+  const show = (el, on) => { if (el) on ? el.removeAttribute("hidden") : el.setAttribute("hidden", ""); };
+  show($("#icoPlay"), !playing);
+  show($("#icoPause"), !!playing);
+  $("#toggle").setAttribute("aria-label", playing ? "Pause" : "Play");
+  const canStep = (S.queue || []).indexOf(S.current);
+  ["#prevEp", "#sPrev"].forEach(sel => { const b = $(sel); if (b) b.disabled = canStep <= 0; });
+  ["#nextEp", "#sNext"].forEach(sel => {
+    const b = $(sel);
+    if (b) b.disabled = canStep < 0 || canStep >= (S.queue || []).length - 1;
+  });
+  document.querySelectorAll(".ep").forEach(el => {
+    el.classList.toggle("is-current", el.dataset.open === S.current);
+  });
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const p = e.target.closest("[data-play]");
+  if (p) { captureQueue(p); play(p.dataset.play); return; }
+
+  if (e.target.closest("#pInfo")) {
+    if (S.current) location.hash = "ep/" + S.current;
+    return;
+  }
+
+  const o = e.target.closest("[data-open]");
+  if (o) { captureQueue(o); location.hash = "ep/" + o.dataset.open; return; }
+
+  if (e.target.closest("[data-close]")) {
+    if (history.length > 1) history.back(); else location.hash = S.lastHash || "";
+    return;
+  }
+
+  const shr = e.target.closest("[data-share]");
+  if (shr) { const ep = findEp(shr.dataset.share); shareLink(shr.dataset.share, ep && ep.t); return; }
+
+  const fv = e.target.closest("[data-fav]");
+  if (fv) {
+    toggleFav(fv.dataset.fav);
+    openSheet(fv.dataset.fav);
+    toast(S.fav[fv.dataset.fav] ? "Saved" : "Removed");
+    return;
+  }
+
+  if (e.target.closest("#prevEp") || e.target.closest("#sPrev")) { step(-1); return; }
+  if (e.target.closest("#nextEp") || e.target.closest("#sNext")) { step(1); return; }
+
+  if (e.target.closest("#sBack")) { audio.currentTime = Math.max(0, audio.currentTime - 15); return; }
+  if (e.target.closest("#sFwd"))  { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 30); return; }
+  if (e.target.closest("#sRate")) { document.querySelector("#rate").click(); paintSheet(); return; }
+
+  const c = e.target.closest("[data-cat]");
+  if (c) { location.hash = "cat/" + c.dataset.cat; return; }
+
+  if (e.target.closest("[data-home]")) { location.hash = ""; return; }
+
+  const sh = e.target.closest("[data-series]");
+  if (sh) { sh.parentElement.classList.toggle("open"); return; }
+});
+
+$("#toggle").onclick = () => {
+  if (!S.current) return;
+  audio.paused ? audio.play().catch(() => {}) : audio.pause();
+};
+$("#back15").onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 15); };
+$("#fwd30").onclick = () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 30); };
+
+const RATES = [1, 1.25, 1.5, 1.75, 2];
+$("#rate").onclick = () => {
+  const i = RATES.indexOf(store.get("rate", 1));
+  const next = RATES[(i + 1) % RATES.length];
+  audio.playbackRate = next;
+  store.set("rate", next);
+  $("#rate").textContent = next + "×";
+};
+
+const seek = $("#seek");
+let dragging = false;
+seek.addEventListener("input", () => {
+  dragging = true;
+  seek.style.setProperty("--p", (seek.value / 10).toFixed(2));   // follow the thumb
+  if (audio.duration) $("#pCur").textContent = hhmm(seek.value / 1000 * audio.duration);
+});
+seek.addEventListener("change", () => {
+  if (audio.duration) audio.currentTime = seek.value / 1000 * audio.duration;
+  dragging = false;
+});
+
+audio.addEventListener("timeupdate", () => {
+  if (!dragging && audio.duration) {
+    seek.value = audio.currentTime / audio.duration * 1000;
+    $("#pCur").textContent = hhmm(audio.currentTime);
+    $("#pDur").textContent = hhmm(audio.duration);
+  }
+  if (!dragging) { paintSheet(); seekFill(); }
+  if (Date.now() - lastSave > 4000) { lastSave = Date.now(); savePos(); mediaPosition(); }
+});
+audio.addEventListener("seeked", () => { paintSheet(); seekFill(); savePos(); });
+audio.addEventListener("durationchange", paintSheet);
+audio.addEventListener("play", paint);
+audio.addEventListener("pause", () => { savePos(); paint(); });
+audio.addEventListener("ended", () => { savePos(); paint(); });
+window.addEventListener("pagehide", savePos);
+
+const q = $("#q");
+let timer;
+q.addEventListener("input", () => {
+  $("#clear").hidden = !q.value;
+  clearTimeout(timer);
+  timer = setTimeout(() => renderSearch(q.value), 180);
+});
+$("#clear").onclick = () => { q.value = ""; $("#clear").hidden = true; route(); };
+
+$("#theme").onclick = () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  document.querySelector('meta[name="theme-color"]').content = next === "light" ? "#F6F2E7" : "#04123D";
+  store.set("theme", next);
+};
+
+window.addEventListener("hashchange", () => { if (!q.value) route(); });
+
+/* ---------- boot ---------- */
+document.documentElement.dataset.theme = store.get("theme", "dark");
+if (store.get("theme", "dark") === "light")
+  document.querySelector('meta[name="theme-color"]').content = "#F6F2E7";
+$("#rate").textContent = store.get("rate", 1) + "×";
+
+(async function init() {
+  try {
+    const r = await fetch("https://rssfeedcategories.github.io/shiur-site/data/index.json");
+    if (!r.ok) throw new Error(r.status);
+    S.index = await r.json();
+  } catch (e) {
+    $("#main").innerHTML = `<div class="msg">
+      <h3>No episode data yet</h3>
+      <p>Run <code>python3 build_feed.py</code> to pull the feed, or wait for the scheduled build to finish.</p>
+      <p>If you're opening this file straight from disk, start a local server instead:<br>
+      <code>python3 -m http.server</code></p></div>`;
+    return;
+  }
+
+  document.title = (S.index.podcast.title || "Birkas Avrohom") + " — Daily Shiurim";
+  route();
+
+  searchReady = fetch("https://rssfeedcategories.github.io/shiur-site/data/search.json").then(r => r.json()).then(d => {
+    S.search = d;
+    if (q.value) renderSearch(q.value);
+  }).catch(() => {});
+})();
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
